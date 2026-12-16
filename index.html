@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tarjetas">
+<meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131614" media="(prefers-color-scheme: dark)">
+<title>Mis tarjetas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="p-lista" class="pantalla">
+  <header>
+    <h1>Mis tarjetas</h1>
+    <button id="b-nueva" class="principal">Añadir</button>
+  </header>
+  <p id="aviso-instalar" class="aviso" hidden>Antes de meter tarjetas, pon la app en la pantalla de inicio: abre esta página en Safari, toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>. Las tarjetas que guardes aquí no pasan solas a ese icono.</p>
+  <div id="lista"></div>
+  <p id="vacio" class="vacio">Aún no hay tarjetas. Toca Añadir para escanear la primera.</p>
+  <footer>
+    <button id="b-exportar">Guardar copia</button>
+    <button id="b-importar">Recuperar copia</button>
+    <input id="f-importar" type="file" accept=".txt,.json,text/plain,application/json" hidden>
+  </footer>
+</main>
+
+<section id="p-ver" class="pantalla" hidden>
+  <header>
+    <button id="b-volver">Volver</button>
+    <button id="b-editar">Editar</button>
+  </header>
+  <div class="centro">
+    <h2 id="v-nombre"></h2>
+    <div id="v-codigo"><canvas id="v-canvas" role="img"></canvas></div>
+    <p id="v-valor"></p>
+    <p id="v-nota"></p>
+  </div>
+</section>
+
+<section id="p-editar" class="pantalla" hidden>
+  <header>
+    <button id="b-cancelar">Cancelar</button>
+    <button id="b-guardar" class="principal">Guardar</button>
+  </header>
+  <h2 id="e-titulo">Nueva tarjeta</h2>
+
+  <div class="opciones" role="group" aria-label="Tipo">
+    <button id="t-codigo" aria-pressed="true">Código</button>
+    <button id="t-enlace" aria-pressed="false">Abrir otra app</button>
+  </div>
+
+  <label>Nombre
+    <input id="e-nombre" type="text" maxlength="40" autocomplete="off" placeholder="Supermercado">
+  </label>
+
+  <div id="zona-codigo">
+    <div class="fila">
+      <button id="b-escanear">Escanear</button>
+      <button id="b-foto">Desde una foto</button>
+      <input id="f-foto" type="file" accept="image/*" hidden>
+    </div>
+    <label>Número o texto del código
+      <input id="e-valor" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+    <label>Tipo de código
+      <select id="e-formato"></select>
+    </label>
+  </div>
+
+  <div id="zona-enlace" hidden>
+    <label>Cómo se abre
+      <select id="e-modo">
+        <option value="atajo">Con un atajo del iPhone</option>
+        <option value="web">Con una dirección web</option>
+      </select>
+    </label>
+    <label><span id="l-destino">Nombre exacto del atajo</span>
+      <input id="e-destino" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+    <p id="ayuda-atajo" class="ayuda">En la app Atajos crea uno con la acción «Abrir app», elige la app y copia aquí su nombre.</p>
+  </div>
+
+  <label>Nota (opcional)
+    <input id="e-nota" type="text" maxlength="120" autocomplete="off">
+  </label>
+
+  <div id="colores" role="group" aria-label="Color"></div>
+  <p id="e-error" class="error" role="alert"></p>
+
+  <div id="zona-existente" class="fila" hidden>
+    <button id="b-subir">Poner la primera</button>
+    <button id="b-borrar" class="peligro">Borrar tarjeta</button>
+  </div>
+</section>
+
+<section id="p-camara" hidden>
+  <video id="video" playsinline muted></video>
+  <div id="guia"></div>
+  <p>Encuadra el código</p>
+  <button id="b-cerrar-camara">Cancelar</button>
+</section>
+
+<div id="mensaje" role="status"></div>
+
+<script src="lib/bwip-js-min.js"></script>
+<script src="lib/zxing.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
